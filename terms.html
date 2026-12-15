@@ -24,7 +24,7 @@
       <div class="page-header">
         <img src="logo.png" alt="Hamro Khataa logo" />
         <h1>Terms &amp; Conditions</h1>
-        <div class="updated">Last updated: November 2026</div>
+        <div class="updated">Last updated: December 2026</div>
       </div>
 
       <p class="intro">
@@ -55,16 +55,20 @@
             and small businesses to track credit given to customers (Udharo), cash
             received (Jama), attach transaction proof photos, generate customer
             PDF statements, and schedule payment reminders. Data is stored locally
-            via SQLite and, for authenticated Google Sign-In users, backed up to
-            Firebase Firestore cloud storage.
+            via SQLite and mirrored to Firebase Firestore for Google Sign-In
+            users. This is a best-effort, one-way backup, not live multi-device
+            sync: pending changes are uploaded at most once a day and on sign-out.
+            Changes that have not reached Firebase before data is cleared or a
+            device is lost may not be recoverable.
           </li>
           <li>
             <strong>Personal Mode:</strong> A private, offline personal finance
             tracker allowing users to record personal income and expenses, manage
-            multiple payment methods/wallets, set monthly budgets and category
-            spending limits, calculate daily "Safe to Spend" allowances, and view
-            weekly and 30-day spending summaries. All personal mode data is stored
-            strictly on your device and is never synced to the cloud.
+            multiple payment methods/wallets and transfers, track loans and
+            repayments, set monthly budgets and category spending limits,
+            calculate daily "Safe to Spend" allowances, and view weekly and
+            30-day reports. Personal financial records are stored on your device
+            and are not synced to the cloud.
           </li>
           <li>
             <strong>On-Device Backup &amp; Restore:</strong> Users can manually
@@ -75,8 +79,8 @@
           </li>
         </ul>
         <p>
-          The app may also deliver push notification reminders and in-app
-          announcements, tips, or update notices via Firebase.
+          The app can schedule local reminders on your device and deliver remote
+          announcements through Firebase Cloud Messaging.
         </p>
       </section>
 
@@ -119,10 +123,15 @@
         </p>
         <p>
           You are solely responsible for maintaining regular backups of your
-          records (via Google Cloud sync in Shop Mode or manual on-device
-          <kbd>.hkbackup</kbd> exports). While we implement safeguards, we are
-          not liable for data loss caused by hardware failure, device damage,
-          accidental deletion, or operating system issues.
+          records. Shop Mode's Firebase copy is a delayed, best-effort mirror,
+          not live multi-device sync or a guaranteed backup. Personal Mode
+          records are not cloud-synced. You can manually export a
+          <kbd>.hkbackup</kbd> file; it may contain financial records and
+          transaction photos, so keep it secure. Shop Mode data is cleared from
+          the device on sign-out after an upload attempt; changes that fail to
+          upload may be lost. While we implement safeguards, we are not liable
+          for data loss caused by hardware failure, device damage, accidental
+          deletion, or operating system issues.
         </p>
       </section>
 
@@ -143,13 +152,15 @@
       <section class="legal-section">
         <h2>6. Notifications &amp; Announcements</h2>
         <p>
-          With your permission, the app may send push notifications via Firebase
-          Cloud Messaging. The app may also display in-app announcements or
-          notices delivered through Firebase.
+          The app schedules customer reminders and other scheduled reminders
+          locally on your device. Remote announcements may be delivered through
+          Firebase Cloud Messaging. Notification permissions and options can be
+          managed in your device settings and in the app.
         </p>
         <p>
-          You may disable push notifications at any time through your device
-          settings. In-app announcements can be dismissed within the app.
+          You may disable notifications through your device settings. Some
+          notification types can also be disabled in the app; dismissing an
+          announcement hides it but does not change your notification settings.
         </p>
       </section>
 

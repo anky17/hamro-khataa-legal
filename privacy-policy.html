@@ -24,7 +24,7 @@
       <div class="page-header">
         <img src="logo.png" alt="Hamro Khataa logo" />
         <h1>Privacy Policy</h1>
-        <div class="updated">Last updated: November 2026</div>
+        <div class="updated">Last updated: December 2026</div>
       </div>
 
       <p class="intro">
@@ -40,14 +40,21 @@
         <ul>
           <li>
             <strong>Account Information</strong> - When you sign in with Google,
-            we collect your name, email address, and Google user ID to identify
-            your account and enable cloud sync. Guest users remain fully anonymous.
+            Firebase Authentication receives your Google account profile
+            information, including your name, email address, and account ID. The
+            app uses this ID to identify your account and scope your Shop Mode
+            cloud data. You can use the app without signing in; however, Firebase
+            Analytics and Crashlytics may still process app, device, and usage
+            information as described below.
           </li>
           <li>
             <strong>Shop Ledger Data</strong> - Customer names, phone numbers,
             transaction amounts, dates, and remarks you record in Shop Mode are
             stored locally on your device using SQLite and, for Google Sign-In
-            users, backed up to Firebase Firestore.
+            users, mirrored to Firebase Firestore. This is a best-effort,
+            one-way backup, not live multi-device sync: pending changes are
+            uploaded at most once a day and on sign-out. The cloud copy is
+            restored to a device on its first sign-in.
           </li>
           <li>
             <strong>Transaction Photos (Camera &amp; Storage)</strong> - When you
@@ -66,43 +73,51 @@
           </li>
           <li>
             <strong>Personal Expense &amp; Budget Data</strong> - If you use
-            Personal Mode (income and expense tracking, custom categories,
-            monthly budgets, category limits, and payment methods/wallets), all
-            such entries and preferences are stored exclusively on your device
-            using SQLite and local device storage. This data is never synced to
-            Firebase or any external server, for guest and Google Sign-In users
-            alike.
+            Personal Mode (income and expenses, wallet balances and transfers,
+            loans and repayments, budgets, category limits, and related
+            preferences), its financial records are stored on your device and
+            are not uploaded to Firebase. Financial records are scoped locally
+            to the signed-in Google account when applicable; signing out does
+            not delete them. Some category and notification preferences are
+            device-wide and shared when accounts are switched on the same device.
           </li>
           <li>
-            <strong>App Analytics &amp; Crash Diagnostics</strong> - To monitor app
-            stability, diagnose bugs, and improve user experience, we collect
-            aggregated, privacy-safe analytics events and diagnostic crash reports
-            via Google Firebase Analytics and Firebase Crashlytics. We
-            <strong>never</strong> collect financial transaction amounts,
-            customer names, phone numbers, or private ledger remarks in analytics.
+            <strong>Analytics &amp; Crash Diagnostics</strong> - Firebase
+            Analytics receives app-use events and related metadata, such as the
+            selected app mode, feature actions, transaction type, and whether an
+            entry has a note or photo. The app associates Analytics events with
+            the Firebase account ID when you are signed in. The app does not
+            intentionally include transaction amounts, customer names, phone
+            numbers, or private ledger remarks in its Analytics event parameters.
+            Firebase Crashlytics receives crash and error diagnostics and may
+            associate reports with the Firebase account ID. Google may also
+            process app, device, and diagnostic metadata. The app currently has
+            no separate setting to opt out of Analytics or Crashlytics.
           </li>
           <li>
-            <strong>Device Token</strong> - When you grant notification
-            permission, we collect a Firebase Cloud Messaging (FCM) device token
-            to deliver app notifications and reminders. This token is not linked
-            to your personal identity.
+            <strong>Notifications</strong> - The app uses Firebase Cloud
+            Messaging for remote announcements and obtains a messaging
+            registration token for delivery. Customer reminders and scheduled
+            daily or weekly reminders are created as local notifications on your
+            device. You can manage notification permissions in your device
+            settings and notification options in the app.
           </li>
           <li>
             <strong>In-App Announcements</strong> - We may deliver
-            announcements, tips, or update notices via Firebase Firestore. No
-            personal data is collected through this feature.
+            announcements, tips, or update notices through Firebase. If you open
+            an announcement link, its URL may be included in an Analytics event.
           </li>
         </ul>
       </section>
 
       <section class="legal-section">
         <h2>2. How We Use Your Information</h2>
-        <p>Your data is used exclusively to:</p>
+        <p>Your data is used to:</p>
         <ul>
           <li>Display your business ledger, customer balances, and transaction history</li>
           <li>
-            Sync and back up your Shop Mode ledger data to Firebase Firestore
-            (Google Sign-In users only)
+            Mirror Shop Mode ledger data to Firebase Firestore for Google
+            Sign-In users (the mirror may be delayed and is not live sync)
           </li>
           <li>
             Calculate personal budgets, daily Safe to Spend amounts, weekly
@@ -116,45 +131,48 @@
             Create and restore user-initiated on-device backup archives
             (<kbd>.hkbackup</kbd>)
           </li>
-          <li>Identify your account across devices upon sign-in</li>
+          <li>Identify your account and scope its Shop Mode data upon sign-in</li>
           <li>
-            Diagnose app crashes and monitor performance via Firebase Crashlytics
-            to prevent data loss and resolve stability issues
+            Diagnose crashes and errors and understand feature usage through
+            Firebase Crashlytics and Analytics
           </li>
           <li>
-            Understand aggregated feature usage to make the app more reliable and
-            easier to use
+            Schedule local reminders and deliver remote announcements through
+            Firebase Cloud Messaging
           </li>
-          <li>Send scheduled reminders and deliver in-app announcements</li>
         </ul>
         <p>
-          We do not sell, rent, share, or monetise your personal information in
-          any way.
+          We do not sell your personal information. We use Google Sign-In and
+          Firebase services to provide authentication, Shop Mode cloud storage,
+          notifications, analytics, and crash diagnostics. When you choose to
+          share a statement, report, or backup, your device's share sheet lets
+          you select another app or destination.
         </p>
       </section>
 
       <section class="legal-section">
         <h2>3. Data Storage, Backups &amp; Security</h2>
         <p>
-          Local data is stored securely on your device via SQLite and local app
-          storage. Cloud data (for Shop Mode ledger on Google Sign-In accounts)
-          is stored in Google Firebase Firestore, protected by Google's
-          security infrastructure and access rules restricting data strictly to
-          your authenticated account.
+          Local records are stored in the app's SQLite database and local file
+          storage. Shop Mode cloud copies for Google Sign-In accounts are stored
+          in Firebase Firestore under account-specific paths. Firebase services
+          are operated by Google; see Google's privacy information below.
         </p>
         <p>
-          <strong>Personal Mode Isolation:</strong> Your personal income,
-          expense records, budgets, category limits, and payment methods are
-          stored locally only and are never uploaded to Firebase Firestore cloud
-          storage.
+          <strong>Personal Mode:</strong> Personal financial records are stored
+          locally and are not synced to Firebase. Switching accounts does not
+          delete locally stored records belonging to another signed-in account.
+          Some preferences are device-wide.
         </p>
         <p>
           <strong>On-Device Backup Archives (<kbd>.hkbackup</kbd>):</strong>
           Hamro Khataa includes an on-device backup and restore utility. When you
           choose "Backup to Device", the app packages your database records,
           personal preferences, and transaction receipt photos into a compressed
-          archive file. You decide where to save or share this file (such as your
-          local device storage or personal cloud drive).
+          archive file, including personal financial records and available
+          transaction photos. The archive is handled through your device's share
+          sheet; you choose where to save or send it. Anyone with access to the
+          file may be able to read its contents, so keep it secure.
         </p>
         <p>
           We do not store payment card information, bank account credentials, or
@@ -165,19 +183,18 @@
       <section class="legal-section">
         <h2>4. Cross-Border Data Transfer</h2>
         <p>
-          By using Firebase services, your business/ledger data (for Google
-          Sign-In users) may be transferred to and stored on servers located
-          outside Nepal, including in the United States, where Google LLC
-          operates its infrastructure.
+          Google may process or store information collected through Firebase
+          services on infrastructure outside Nepal. The exact location may
+          depend on the service and its configuration.
         </p>
         <p>
-          This transfer is necessary to provide cloud sync and backup
-          functionality. Google's data handling is governed by its own Privacy
-          Policy and complies with international data protection standards.
+          Google's handling of this information is governed by its own privacy
+          terms and policies.
         </p>
         <p>
-          Your personal income/expense tracker data never leaves your device,
-          so no cross-border transfer applies to it.
+          The app does not upload Personal Mode records to Firebase or another
+          server. If you export a backup or share records through another
+          service, that service may process the file under its own terms.
         </p>
       </section>
 
@@ -185,7 +202,7 @@
         <h2>5. Third-Party Services</h2>
         <p>We use the following third-party services:</p>
         <ul>
-          <li>Google Sign-In - for user authentication</li>
+          <li>Google Sign-In and Firebase Authentication - for sign-in</li>
           <li>
             Firebase Firestore - for cloud ledger data storage (Google users only)
           </li>
@@ -195,8 +212,8 @@
             bug diagnosis
           </li>
           <li>
-            Firebase Analytics - for privacy-safe, aggregated app feature usage
-            measurement (without financial figures or personal identifiers)
+            Firebase Analytics - for app-use events and feature metadata; the
+            app associates events with the account ID when signed in
           </li>
         </ul>
         <p>
@@ -210,7 +227,8 @@
       <section class="legal-section">
         <h2>6. Your Rights</h2>
         <p>
-          Under Nepal's Individual Privacy Act, 2075, you have the right to:
+          Under applicable law, including Nepal's Individual Privacy Act, 2075,
+          you may have the right to:
         </p>
         <ul>
           <li>Access the personal data we hold about you</li>
@@ -224,20 +242,28 @@
       <section class="legal-section">
         <h2>7. Data Retention</h2>
         <p>
-          Local data on your device is retained until you uninstall the app.
-          Cloud data in Firebase Firestore is retained until you submit a
-          deletion request. Upon a verified deletion request, your Firestore
-          data will be permanently removed within 30 days.
+          Local data remains on your device until it is permanently deleted in
+          the app, the app is uninstalled, or you use the in-app account deletion
+          feature. Signing out clears local Shop Mode records after the app
+          attempts to upload them; that upload is best-effort, so changes that
+          have not reached Firebase may be lost. Personal Mode records remain
+          locally scoped to the signed-in account. Shop Mode data in Firebase is
+          retained until it is deleted or an account deletion is processed. The
+          current in-app deletion flow removes the Firebase account and customer
+          documents, but does not recursively remove transaction documents
+          nested under those customer documents; those cloud records may remain.
+          Contact us to request help with deletion.
         </p>
         <p>
-          Your personal income/expense tracker data (see section 1) exists only
-          on your device, so it is retained only until you uninstall the app or
-          delete it within the app - there is no separate cloud deletion
-          request to make for it.
+          Personal financial records are stored locally, not in Firebase. The
+          in-app account deletion flow clears the app's local database and
+          preferences. It does not remove backup files you previously saved or
+          shared outside the app. Analytics and crash diagnostics already
+          processed by Google may be subject to Google's retention policies.
         </p>
         <p>
-          Note: Uninstalling the app removes local data only. Firebase cloud
-          data requires a separate deletion request.
+          Uninstalling the app does not delete Firebase data or backup files
+          stored outside the app.
         </p>
       </section>
 
@@ -283,7 +309,6 @@
             <a href="mailto:hamrokhataa@gmail.com">hamrokhataa@gmail.com</a>
           </p>
         </div>
-        <p>We aim to respond to all privacy-related requests within 14 days.</p>
       </section>
 
       <div class="legal-links">

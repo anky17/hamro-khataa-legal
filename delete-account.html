@@ -27,8 +27,10 @@
       </div>
 
       <p class="intro">
-        You can delete your Hamro Khataa account and all associated data
-        directly from within the app at any time. No form or email is required.
+        You can start deleting your Hamro Khataa account from within the app.
+        Account deletion clears local app data and removes the Firebase account
+        and customer documents. Some cloud transaction records and data held by
+        service providers may remain, as described below.
       </p>
 
       <div class="warning">
@@ -62,11 +64,12 @@
               Read the confirmation message and tap <strong>Delete</strong>.
             </li>
             <li>
-              You will be asked to sign in with Google once more to confirm your
-              identity.
+              Complete the Google reauthentication step when prompted.
             </li>
             <li>
-              Your account and all data will be permanently deleted immediately.
+              When deletion succeeds, the app clears its local database and
+              preferences and deletes the Firebase Authentication account and
+              customer documents.
             </li>
           </ol>
         </div>
@@ -84,22 +87,31 @@
             <tr>
               <td>Customer records</td>
               <td>Device (SQLite) &amp; Cloud (Firestore)</td>
-              <td><span class="badge deleted">Permanently deleted</span></td>
+              <td><span class="badge deleted">Deleted when the request succeeds</span></td>
             </tr>
             <tr>
-              <td>Transaction records &amp; receipt photos</td>
-              <td>Device (SQLite &amp; local storage) &amp; Cloud (Firestore)</td>
-              <td><span class="badge deleted">Permanently deleted</span></td>
+              <td>Transaction records</td>
+              <td>Device (SQLite) &amp; Cloud (Firestore subcollections)</td>
+              <td>
+                Local records are deleted. The current deletion flow does not
+                recursively delete Firestore transaction subcollection
+                documents; they may remain in cloud storage.
+              </td>
             </tr>
             <tr>
-              <td>Personal Mode entries (expenses, income, wallets, budgets)</td>
+              <td>Transaction receipt photos</td>
+              <td>Device (local app storage)</td>
+              <td><span class="badge deleted">Deleted from the app</span></td>
+            </tr>
+            <tr>
+              <td>Personal Mode entries (expenses, income, wallets, loans, repayments, budgets)</td>
               <td>Device (SQLite &amp; SharedPreferences)</td>
               <td><span class="badge deleted">Permanently deleted</span></td>
             </tr>
             <tr>
               <td>Firebase Auth account</td>
               <td>Firebase Authentication</td>
-              <td><span class="badge deleted">Permanently deleted</span></td>
+              <td><span class="badge deleted">Deleted when the request succeeds</span></td>
             </tr>
             <tr>
               <td>App preferences &amp; configurations (theme, language, mode)</td>
@@ -109,6 +121,12 @@
           </table>
         </div>
         <p style="margin-top: 14px; font-size: 0.9em; color: var(--text-muted);">
+          Analytics and crash diagnostics already processed by Firebase may be
+          retained according to Google's policies. In-app deletion does not
+          remove these records or any transaction documents left in Firestore.
+          Contact us if you need help with a deletion request.
+        </p>
+        <p style="margin-top: 14px; font-size: 0.9em; color: var(--text-muted);">
           <em>Note:</em> Any local backup files (<kbd>.hkbackup</kbd>) previously exported to external device folders (such as Downloads or external drives) must be deleted manually through your device file manager.
         </p>
       </section>
@@ -116,16 +134,21 @@
       <section class="legal-section">
         <h2>Data Retention</h2>
         <p>
-          We do not retain any personal data after account deletion. All data is
-          removed immediately upon confirmation. There is no retention period.
+          The app clears its local database and preferences and removes the
+          Firebase Authentication account and customer documents when deletion
+          succeeds. Firestore transaction documents nested under customer
+          documents are not recursively removed by the current deletion flow and
+          may remain. Firebase Analytics and Crashlytics data may be retained
+          under Google's retention policies. Files exported or shared outside
+          the app are not deleted by this process.
         </p>
       </section>
 
       <section class="legal-section">
         <h2>Can't Access the App?</h2>
         <p>
-          If you are unable to access the app to delete your account, contact us
-          and we will manually delete your data within 30 days:
+          If you are unable to access the app or need help with cloud data
+          deletion, contact us at:
         </p>
         <p><a href="mailto:hamrokhataa@gmail.com">hamrokhataa@gmail.com</a></p>
       </section>
